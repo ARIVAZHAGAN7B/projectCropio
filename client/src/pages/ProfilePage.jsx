@@ -15,7 +15,7 @@ const DEALER_FIELDS = [
 const FARMING_TYPES = ["SMALL", "MEDIUM", "LARGE"];
 const BUSINESS_TYPES = ["SEED", "FERTILIZER", "PESTICIDE", "EQUIPMENT", "PRODUCE", "MULTI_CATEGORY", "OTHER"];
 
-export default function ProfilePage({ role, onLogout }) {
+export default function ProfilePage({ role, onLogout, onFarms }) {
   const isFarmer = role === "FARMER";
   const fields = isFarmer ? FARMER_FIELDS : DEALER_FIELDS;
   const [form, setForm] = useState({});
@@ -48,7 +48,7 @@ export default function ProfilePage({ role, onLogout }) {
     <main className="profile-page">
       <header className="profile-header">
         <div><p className="eyebrow">CROPIO · {role}</p><h1>{isFarmer ? "Farmer profile" : "Dealer profile"}</h1><p>Keep your business information up to date.</p></div>
-        <button type="button" className="signout" onClick={onLogout}>Sign out</button>
+        <div>{onFarms && <button type="button" className="signout" onClick={onFarms}>My farms</button>} <button type="button" className="signout" onClick={onLogout}>Sign out</button></div>
       </header>
       <form className="profile-card" onSubmit={submit}>
         <div className="profile-grid">

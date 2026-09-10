@@ -3,6 +3,7 @@ import { login, register } from "./services/auth";
 import "./App.css";
 import FarmerProfile from "./pages/FarmerProfile";
 import DealerProfile from "./pages/DealerProfile";
+import FarmDashboard from "./pages/FarmDashboard";
 
 function App() {
   const [mode, setMode] = useState("login");
@@ -21,6 +22,7 @@ function App() {
       return null;
     }
   });
+  const [farmerView, setFarmerView] = useState("farms");
 
   const updateForm = (event) => {
     const { name, value } = event.target;
@@ -60,7 +62,11 @@ function App() {
   };
 
   if (user) {
-    if (user.role === "FARMER") return <FarmerProfile onLogout={handleLogout} />;
+    if (user.role === "FARMER") {
+      return farmerView === "profile"
+        ? <FarmerProfile onLogout={handleLogout} onFarms={() => setFarmerView("farms")} />
+        : <FarmDashboard onProfile={() => setFarmerView("profile")} onLogout={handleLogout} />;
+    }
     if (user.role === "DEALER") return <DealerProfile onLogout={handleLogout} />;
     return (
       <main className="auth-page">

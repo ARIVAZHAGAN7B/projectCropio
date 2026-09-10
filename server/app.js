@@ -4,6 +4,7 @@ const authRoutes = require("./routes/authRoutes");
 const farmerRoutes = require("./routes/farmerRoutes");
 const dealerRoutes = require("./routes/dealerRoutes");
 const adminRoutes = require("./routes/adminRoutes");
+const farmRoutes = require("./routes/farmRoutes");
 
 const app = express();
 
@@ -19,6 +20,7 @@ app.use("/api/v1/auth", authRoutes);
 app.use("/api/v1/farmer", farmerRoutes);
 app.use("/api/v1/dealer", dealerRoutes);
 app.use("/api/v1/admin", adminRoutes);
+app.use("/api/v1/farms", farmRoutes);
 
 app.get("/api/v1/health", (req, res) => {
   res.status(200).json({
