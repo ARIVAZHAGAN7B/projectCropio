@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { login, register } from "./services/auth";
 import "./App.css";
 import FarmerProfile from "./pages/FarmerProfile";
@@ -6,6 +6,7 @@ import DealerProfile from "./pages/DealerProfile";
 import FarmDashboard from "./pages/FarmDashboard";
 
 function App() {
+  const [pathname, setPathname] = useState(window.location.pathname);
   const [mode, setMode] = useState("login");
   const [form, setForm] = useState({
     name: "",
@@ -22,7 +23,16 @@ function App() {
       return null;
     }
   });
-  const [farmerView, setFarmerView] = useState("farms");
+  useEffect(() => {
+    const onPopState = () => setPathname(window.location.pathname);
+    window.addEventListener("popstate", onPopState);
+    return () => window.removeEventListener("popstate", onPopState);
+  }, []);
+
+  const navigate = (path, replace = false) => {
+    window.history[replace ? "replaceState" : "pushState"]({}, "", path);
+    setPathname(path);
+  };
 
   const updateForm = (event) => {
     const { name, value } = event.target;
@@ -47,6 +57,7 @@ function App() {
       localStorage.setItem("cropio_token", result.token);
       localStorage.setItem("cropio_user", JSON.stringify(result.user));
       setUser(result.user);
+      navigate(result.user.role === "FARMER" ? "/farms" : "/profile", true);
     } catch (requestError) {
       setError(requestError.message);
     } finally {
@@ -59,13 +70,14 @@ function App() {
     localStorage.removeItem("cropio_user");
     setUser(null);
     setForm({ name: "", email: "", password: "", role: "FARMER" });
+    navigate("/", true);
   };
 
   if (user) {
     if (user.role === "FARMER") {
-      return farmerView === "profile"
-        ? <FarmerProfile onLogout={handleLogout} onFarms={() => setFarmerView("farms")} />
-        : <FarmDashboard onProfile={() => setFarmerView("profile")} onLogout={handleLogout} />;
+      return pathname === "/profile"
+        ? <FarmerProfile onLogout={handleLogout} onFarms={() => navigate("/farms")} />
+        : <FarmDashboard onProfile={() => navigate("/profile")} onLogout={handleLogout} />;
     }
     if (user.role === "DEALER") return <DealerProfile onLogout={handleLogout} />;
     return (
