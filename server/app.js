@@ -1,6 +1,9 @@
 const express = require("express");
 const cors = require("cors");
 const authRoutes = require("./routes/authRoutes");
+const farmerRoutes = require("./routes/farmerRoutes");
+const dealerRoutes = require("./routes/dealerRoutes");
+const adminRoutes = require("./routes/adminRoutes");
 
 const app = express();
 
@@ -13,6 +16,9 @@ app.use(
 app.use(express.json());
 
 app.use("/api/v1/auth", authRoutes);
+app.use("/api/v1/farmer", farmerRoutes);
+app.use("/api/v1/dealer", dealerRoutes);
+app.use("/api/v1/admin", adminRoutes);
 
 app.get("/api/v1/health", (req, res) => {
   res.status(200).json({
@@ -22,10 +28,12 @@ app.get("/api/v1/health", (req, res) => {
 });
 
 app.use((error, req, res, next) => {
-  if (error.name === "ValidationError") {
+  if (error.name === "ValidationError" || error.name === "CastError") {
     return res.status(400).json({
       success: false,
-      message: Object.values(error.errors).map((item) => item.message).join(", "),
+      message: error.name === "CastError"
+        ? `Invalid value for ${error.path}`
+        : Object.values(error.errors).map((item) => item.message).join(", "),
     });
   }
 
