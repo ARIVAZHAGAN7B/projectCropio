@@ -9,7 +9,13 @@ const pick = (body, fields) => Object.fromEntries(fields.filter((field) => Objec
 const invalidId = (id, res) => !mongoose.isValidObjectId(id) && res.status(400).json({ success: false, message: "Invalid resource ID" });
 
 async function currentFarmer(userId) {
-  return FarmerProfile.findOne({ user: userId });
+  // Farmers are sent to the farm dashboard immediately after registration.
+  // Ensure their optional profile record exists before scoping farm queries to it.
+  return FarmerProfile.findOneAndUpdate(
+    { user: userId },
+    { $setOnInsert: { user: userId } },
+    { new: true, upsert: true, setDefaultsOnInsert: true }
+  );
 }
 async function ownedFarm(farmer, farmId) {
   return Farm.findOne({ _id: farmId, farmer: farmer._id });

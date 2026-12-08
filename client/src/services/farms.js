@@ -13,6 +13,7 @@ async function request(path, method = "GET", body) {
 
 export const listFarms = () => request("/farms");
 export const createFarm = (data) => request("/farms", "POST", data);
+export const getFarm = (id) => request(`/farms/${id}`);
 export const updateFarm = (id, data) => request(`/farms/${id}`, "PUT", data);
 export const setFarmStatus = (id, status) => request(`/farms/${id}/status`, "PATCH", { status });
 export const deleteFarm = (id) => request(`/farms/${id}`, "DELETE");

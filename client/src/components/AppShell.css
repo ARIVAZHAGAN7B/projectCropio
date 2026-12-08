@@ -1,0 +1,93 @@
+.cropio-shell {
+  background: #f5f8f4;
+  min-height: 100vh;
+}
+
+.cropio-topbar {
+  align-items: center;
+  background: #16301d;
+  color: #f3f7f2;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  justify-content: space-between;
+  padding: 14px 28px;
+}
+
+.cropio-brand {
+  align-items: center;
+  display: flex;
+  gap: 10px;
+}
+
+.cropio-logo {
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+}
+
+.role-pill,
+.live-pill {
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 4px 10px;
+}
+
+.role-pill {
+  background: rgb(255 255 255 / 14%);
+  color: #e4f2e6;
+}
+
+.live-pill.live {
+  background: rgb(52 199 89 / 20%);
+  color: #8bf5a7;
+}
+
+.live-pill.offline {
+  background: rgb(255 183 3 / 20%);
+  color: #ffd166;
+}
+
+.cropio-nav {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.cropio-nav a {
+  border-radius: 8px;
+  color: #d8e8da;
+  font-size: 0.92rem;
+  font-weight: 600;
+  padding: 8px 12px;
+  text-decoration: none;
+}
+
+.cropio-nav a.active,
+.cropio-nav a:hover {
+  background: rgb(255 255 255 / 14%);
+  color: #fff;
+}
+
+.logout-btn {
+  background: #285634;
+  border: 1px solid rgb(255 255 255 / 20%);
+  border-radius: 8px;
+  color: #fff;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 8px 14px;
+}
+
+.logout-btn:hover {
+  background: #336b42;
+}
+
+.cropio-main {
+  margin: 0 auto;
+  max-width: 1180px;
+  padding: 28px 20px 64px;
+}

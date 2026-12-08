@@ -5,6 +5,8 @@ const FarmerProfile = require("../models/FarmerProfile");
 const DealerProfile = require("../models/DealerProfile");
 const Farm = require("../models/Farm");
 const Plot = require("../models/Plot");
+const Crop = require("../models/Crop");
+const CropSeason = require("../models/CropSeason");
 
 const userId = new mongoose.Types.ObjectId();
 
@@ -45,5 +47,19 @@ test("dealer profile requires business details and validates GST", async () => {
   assert.ok(DealerProfile.schema.indexes().some(([fields, options]) => fields.user === 1 && options.unique));
 
   const invalid = new DealerProfile({ user: new mongoose.Types.ObjectId(), businessName: "", businessType: "UNKNOWN", gstNumber: "invalid" });
+  await assert.rejects(invalid.validate());
+});
+
+test("crop seasons validate lifecycle data and enforce a single current season index", async () => {
+  const crop = new Crop({ name: "Test Rice", category: "CEREAL", varieties: [{ name: "Test variety" }] });
+  await crop.validate();
+  assert.ok(Crop.schema.indexes().some(([fields, options]) => fields.name === 1 && options.unique));
+
+  const valid = new CropSeason({ plot: userId, crop: crop._id, variety: "Test variety", sowingDate: "2026-06-10", expectedHarvestDate: "2026-10-10", area: 1, areaUnit: "ACRE" });
+  await valid.validate();
+  assert.equal(valid.status, "PLANNED");
+  assert.ok(CropSeason.schema.indexes().some(([fields, options]) => fields.plot === 1 && fields.status === 1 && options.unique));
+
+  const invalid = new CropSeason({ plot: userId, crop: crop._id, sowingDate: "2026-06-10", expectedHarvestDate: "2026-06-01", area: 1, areaUnit: "ACRE" });
   await assert.rejects(invalid.validate());
 });
